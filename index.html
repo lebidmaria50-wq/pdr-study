@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ПДР — моє навчання</title>
+<meta name="theme-color" content="#12a37f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🚦</text></svg>">
+<style>
+:root{--g:#12a37f;--g2:#e3f6ef;--b:#2f7de1;--b2:#e6f0fd;--bg:#f3f9f7;--card:#fff;--tx:#17323a;--mut:#6b8790;--line:#e1ece8;--r:#e0564c;--r2:#fdeceb;--y:#ffd23f;--sh:0 1px 2px rgba(20,60,50,.06),0 4px 14px rgba(20,60,50,.06)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--b);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;transition:.15s}
+button:hover:not(:disabled){border-color:#bfd8cf}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+button.pri:hover:not(:disabled){background:#0f8f6f}
+button.ghost{border:0;background:none;padding:6px 10px}
+header{position:sticky;top:0;z-index:5;background:rgba(243,249,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hin{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;color:var(--tx);display:flex;align-items:center;gap:6px}
+.brand i{font-style:normal}
+.sp{flex:1}
+select{font:inherit;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--tx);max-width:190px}
+.fire{font-weight:600;font-size:14px;background:#fff6dc;border-radius:20px;padding:4px 10px}
+nav{max-width:760px;margin:0 auto;padding:0 12px 8px;display:flex;gap:4px;overflow-x:auto}
+nav a{padding:6px 12px;border-radius:20px;color:var(--mut);font-size:15px;white-space:nowrap}
+nav a.on{background:var(--g2);color:var(--g);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--sh);border:1px solid var(--line)}
+h2{font-size:17px;margin:22px 4px 10px}
+.mut{color:var(--mut);font-size:14px}
+.hero{padding:18px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.big{font-size:34px;font-weight:700;line-height:1}
+.big small{font-size:17px;color:var(--mut);font-weight:500}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--g) calc(var(--p)*1%),var(--g2) 0);display:grid;place-items:center;flex:none}
+.ring span{background:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.bar{display:flex;height:8px;border-radius:8px;background:#edf3f1;overflow:hidden;margin-top:14px}
+.bar i{background:var(--g)}.bar b{background:#f3a59f}
+.bar.sm{height:5px;margin-top:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;color:var(--tx)}
+.row:hover{border-color:#bfd8cf}
+.num{flex:none;min-width:38px;height:32px;padding:0 6px;border-radius:10px;background:var(--b2);color:var(--b);display:grid;place-items:center;font-weight:700;font-size:14px}
+.tt{flex:1;min-width:0;font-size:15px}
+.cnt{flex:none;font-size:13px;color:var(--mut)}
+.sec{padding:18px}
+.sec h1{font-size:20px;margin:4px 0 6px}
+.links{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.lk{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);color:var(--tx);border:1px solid var(--line);text-align:left;width:100%}
+.lk em{font-style:normal;font-size:20px}
+.lk small{display:block;color:var(--mut)}
+.grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.grid button{width:40px;height:34px;padding:0;font-size:13px;border-radius:9px}
+.grid .ok{background:var(--g2);border-color:#bfe6d6;color:#0c7a5e}
+.grid .bad{background:var(--r2);border-color:#f5c8c4;color:#b4382f}
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qprog{flex:1;height:8px;background:#e5eeeb;border-radius:8px;overflow:hidden}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--b));border-radius:8px;transition:width .3s}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.timer.low{color:var(--r)}
+.qcard{padding:16px}
+.qmeta{font-size:13px;color:var(--mut);margin-bottom:8px}
+.pics{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;align-items:center}
+.pics img{max-width:100%;max-height:340px;border-radius:10px;background:#f4f6f5;min-height:60px;min-width:80px;cursor:zoom-in;object-fit:contain}
+.qt{font-size:17px;font-weight:600;margin:4px 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border-radius:12px;background:#fff;width:100%}
+.opt .on{flex:none;width:26px;height:26px;border-radius:8px;background:var(--b2);color:var(--b);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt:hover:not(:disabled){background:#f7fbfa;border-color:var(--b)}
+.opt.ok{background:var(--g2);border-color:var(--g);opacity:1}
+.opt.ok .on{background:var(--g);color:#fff}
+.opt.bad{background:var(--r2);border-color:var(--r);opacity:1}
+.opt.bad .on{background:var(--r);color:#fff}
+.opt.dim{opacity:.6}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;animation:pop .25s ease}
+.fb.g{background:var(--g2)}.fb.r{background:var(--r2)}
+.why{margin-top:6px;font-size:14px;color:#3d5a62}
+.nav2{display:flex;gap:10px;margin-top:14px}
+.nav2 .pri{flex:1}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+#m{position:fixed;inset:0;z-index:20;display:none}
+#m.on{display:block}
+.mbg{position:absolute;inset:0;background:rgba(10,30,30,.55);display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:16px;width:min(860px,100%);padding:10px;max-height:94vh;overflow:auto}
+.vw{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000}
+.vw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px 2px}
+.mbox img{width:100%;border-radius:10px}
+.res{padding:22px;text-align:center}
+.res .big{font-size:44px;margin:8px 0}
+.vlist{display:flex;flex-direction:column;gap:8px}
+.vrow{padding:12px 14px}
+.vrow .vs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vrow .vs button{padding:6px 10px;font-size:14px;border-radius:20px;background:var(--b2);border-color:transparent;color:var(--b)}
+.vrow .vs a{padding:6px 10px;font-size:14px}
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color:var(--mut)}
+.cf{position:fixed;top:-12px;z-index:30;pointer-events:none;font-size:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:12px;background:var(--b2);color:var(--b);margin-left:6px;vertical-align:middle}
+.empty{padding:22px;text-align:center}
+@media (max-width:600px){.brand .full{display:none}select{max-width:170px;font-size:14px}.hin{flex-wrap:nowrap}.big{font-size:28px}.qt{font-size:16px}main{padding:10px 10px 60px}.hero,.sec{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <a class="brand" href="#home"><i>🚦</i> ПДР<span class="full"> · моє навчання</span></a>
+    <span class="sp"></span>
+    <span class="fire" id="fire" hidden></span>
+    <select id="cat" aria-label="Категорія"></select>
+  </div>
+  <nav id="nav">
+    <a href="#home" data-r="home">Теми</a>
+    <a href="#exam" data-r="exam">Іспит</a>
+    <a href="#mist" data-r="mist">Помилки</a>
+    <a href="#video" data-r="video">Відео</a>
+    <a href="#about" data-r="about">Про джерела</a>
+  </nav>
+</header>
+<main id="v"><div class="card empty">Завантаження питань…</div></main>
+<footer>Питання, варіанти і малюнки — з офіційного переліку екзаменаційних питань ГСЦ МВС. Правильні відповіді — з офіційної таблиці відповідей (наказ ГСЦ МВС від 29.10.2025 № 225). Теорія — посилання на green-way.com.ua, відео — канал SVITLOFORUA на YouTube. Прогрес зберігається лише в цьому браузері.</footer>
+<div id="m"></div>
+<script>
+const V=document.getElementById('v'), M=document.getElementById('m');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const CATS={
+  B:{n:'B, B1 — легкове авто',x:['44','45','46','47']},
+  A:{n:'A, A1 — мотоцикл',x:['40','41','42','43']},
+  C:{n:'C, C1 — вантажне',x:['48','49','50','51']},
+  D:{n:'D, D1 — автобус',x:['52','53','54','55']},
+  E:{n:'BE, CE, DE — з причепом',x:['56','57','58','59']},
+  T:{n:'T — трамвай, тролейбус',x:['60','61','62','63']}
+};
+// Free lesson videos from the SVITLOFORUA channel (members-only videos are left out)
+const LESSON={'1':['t24DQAAx9aU','hhLBJvGyRxg','iWOpXc8uIEY'],'2':['wQK5uBR4nwk','9MZk2IME22E'],'3':['xM8B9OFrvd0'],'4':['eviXhzoPLAg'],'5':['ufCZACo5bKc'],'6':['cLGYP-a6nMk'],'7':['mrgeUdIuny0'],'8.1':['jEDCfmR_pXs','XkSEInGXFpk'],'8.2':['XkSEInGXFpk'],'11':['roRQjpE-IH4'],'13':['C9sslYA0DCE'],'14':['y7z6DTXAojA'],'16.1':['do9p3yAzqJE'],'16.2':['do9p3yAzqJE'],'18':['HanZOBjCy3E'],'20':['d0drg7v5lrw'],'21':['R0-8eWLe3cI'],'22':['k0JE4kHvYWk'],'24':['tdjEiekiPaU'],'26':['p2CFzKijb3U'],'27':['yGOCOARNcWc'],'28':['I104TmGI-w0'],'29':['YjLG_-VqxU4'],'31':['y2aQ2nc6WL8'],'32':['9dcWYZMPC5E'],'33':['zXezmhWRaJM','0zme7jzzUrI','mdg1Gz6YN2g','IcqoP0mFs40'],'37':['F3YyW22ah6I'],'39':['NNuQYUfTYns','50pT-sa26n8'],'45':['bJq5uCkP0sQ','y2aQ2nc6WL8']};
+// Free "official tests" walk-throughs from the same channel
+const TESTV={'1':'QRs0UAbbYDQ','2':'_uGIU1brSWU','3':'MyqP7aoAE80','4':'3knZzW9y9kc','5':'dR2dypIURMY','6':'Kr85SZLgGdc','7':'n-W0c1XlJoY','8.2':'CJIuMzdZBzw','18':'Vj4KZjKd-w0','20':'SdhTOFl_dLQ','21':'WeglyvgQ8KA','22':'php6CJ28Z2w','23':'G7okHbyb6BQ','24':'PYEcw6fjP1Y','25':'-mGKAqURhi4','26':'wNlBt8hdcfQ','27':'HMOjAJmBUrc','28':'XEEGORJnoFE','30':'w5a__dLNc3k','32':'rYAOBgPnty0','33':'fx0YPo1O660','36':'rgbu0zuWM4s','39':'7mVW_l_mUio'};
+const GENV=[['Yn7TYA9gXK0','Зміни до офіційних тестів 2025 (ч. 1)'],['d0GiUv4G7WM','Зміни до офіційних тестів 2025 (ч. 2)'],['LD4OyCQCTIY','Офіційні тести: як влаштований іспит']];
+const PRAISE=['Правильно! 💙💛','Так тримати!','Точно! 🚗','Молодець!','Супер, правильно!','Є! Ще крок до прав 🚦'];
+
+let DATA=null, SEC={}, ORDER=[], RUN=null, TICK=null;
+const LS='pdr-study-v1';
+let ST=null; try{ST=JSON.parse(localStorage.getItem(LS))}catch(e){}
+ST=Object.assign({cat:'B',r:{},days:{},exams:[]},ST||{});
+if(!CATS[ST.cat]) ST.cat='B';
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+
+function nice(t){
+  let s=t.toLowerCase(); s=s.charAt(0).toUpperCase()+s.slice(1);
+  s=s.replace(/(категорі[йї])\s+([^()]+?)(\s*\(|$)/,(m,a,b,c)=>a+' '+b.toUpperCase()+c);
+  return s.replace(/^Додаткові питання щодо /,'Додатково: ');
+}
+function theory(id){
+  const n=parseFloat(id), G='https://green-way.com.ua/uk/dovidniki/';
+  if(n<=32) return {u:G+'pdr/rozdil-'+Math.floor(n),l:'Розділ '+Math.floor(n)+' ПДР'};
+  if(n===33) return {u:G+'pdr/rozdil-33',l:'Розділ 33 ПДР · Дорожні знаки'};
+  if(n===34) return {u:G+'pdr/rozdil-42',l:'Розділ 34 ПДР · Дорожня розмітка'};
+  if(n===37) return {u:G+'medychna-dopomoga',l:'Довідник «Меддопомога»'};
+  if(n===36||n===39) return {u:G+'vash-advokat',l:'Довідник «Ваш адвокат»'};
+  if(n>=40){const k=(n-40)%4;
+    if(k===1) return {u:G+'pidruchnyk-po-vlashtuvannju-avtomobilja',l:'Довідник «Будова авто»'};
+    if(k===2) return {u:G+'vash-advokat',l:'Довідник «Ваш адвокат»'};
+    if(k===3) return {u:G+'pidruchnyk-z-vodinnja',l:'Довідник «Водіння авто»'};
+    return {u:G+'pdr',l:'ПДР повністю'};}
+  return {u:G+'pidruchnyk-z-vodinnja',l:'Довідник «Водіння авто»'};
+}
+const catSecs=()=>ORDER.filter(id=>parseFloat(id)<=39||CATS[ST.cat].x.includes(id));
+function secStat(id){const s=SEC[id];let done=0,ok=0;for(const q of s.qs){const r=ST.r[id+'|'+q.n];if(r){done++;if(r.c)ok++}}return{n:s.qs.length,done,ok}}
+function mistakes(){const out=[];for(const id of catSecs())SEC[id].qs.forEach((q,i)=>{const r=ST.r[id+'|'+q.n];if(r&&!r.c)out.push([id,i])});return out}
+function streak(){let n=0;const d=new Date();if(!ST.days[dkey(d)])d.setDate(d.getDate()-1);while(ST.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+
+// ---- pictures: loaded on demand from the packed files ----
+const BIN={}, URLS={};
+async function pic(m){
+  const key=m.join('_'); if(URLS[key]) return URLS[key];
+  const [b,off,len]=m, f='pics'+b+'.bin'; let blob=null;
+  if(!BIN[b]){
+    try{
+      const r=await fetch(f,{headers:{Range:'bytes='+off+'-'+(off+len-1)}});
+      if(r.status===206) blob=new Blob([await r.arrayBuffer()],{type:'image/jpeg'});
+      else if(r.ok) BIN[b]=r.arrayBuffer(); else throw 0;
+    }catch(e){BIN[b]=fetch(f).then(r=>r.arrayBuffer())}
+  }
+  if(!blob){const buf=await BIN[b];blob=new Blob([buf.slice(off,off+len)],{type:'image/jpeg'})}
+  return URLS[key]=URL.createObjectURL(blob);
+}
+
+function header(){
+  const sel=document.getElementById('cat');
+  if(!sel.options.length) sel.innerHTML=Object.entries(CATS).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('');
+  sel.value=ST.cat;
+  const s=streak(), f=document.getElementById('fire'); f.hidden=!s; f.textContent='🔥 '+s+' '+(s===1?'день':s<5?'дні':'днів');
+  const r=(location.hash.slice(1).split('/')[0])||'home';
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r||(r==='sec'&&a.dataset.r==='home')));
+}
+
+function route(){
+  if(TICK&&location.hash!=='#q'){clearInterval(TICK);TICK=null}
+  header();
+  const [r,arg]=location.hash.slice(1).split('/');
+  window.scrollTo(0,0);
+  if(r==='sec'&&SEC[arg]) return secView(arg);
+  if(r==='q') return RUN?(RUN.done?renderDone():renderQ()):home();
+  if(r==='exam') return examIntro();
+  if(r==='mist') return mistView();
+  if(r==='video') return videoView();
+  if(r==='about') return aboutView();
+  home();
+}
+
+function home(){
+  const ids=catSecs();let n=0,done=0,ok=0;ids.forEach(id=>{const t=secStat(id);n+=t.n;done+=t.done;ok+=t.ok});
+  const p=n?Math.round(ok/n*100):0, mc=mistakes().length;
+  V.innerHTML=`<section class="card hero">
+    <div class="hrow"><div><div class="big">${ok} <small>/ ${n}</small></div><div class="mut">питань уже знаю · категорія ${esc(ST.cat)}</div></div>
+    <div class="ring" style="--p:${p}"><span>${p}%</span></div></div>
+    <div class="bar"><i style="width:${n?ok/n*100:0}%"></i><b style="width:${n?(done-ok)/n*100:0}%"></b></div>
+    <div class="btns"><button class="pri" data-go="cont">▶ ${done?'Продовжити':'Почати з розділу 1'}</button><button data-go="exam">📝 Іспит</button>${mc?`<button data-go="mist">🔁 Помилки · ${mc}</button>`:''}</div>
+  </section>
+  <h2>Теми</h2>
+  <div class="list">${ids.map(secRow).join('')}</div>`;
+}
+function secRow(id){
+  const s=SEC[id],t=secStat(id);
+  return `<a class="card row" href="#sec/${id}"><span class="num">${id}</span><span class="tt">${esc(nice(s.t))}<span class="bar sm"><i style="width:${t.ok/t.n*100}%"></i><b style="width:${(t.done-t.ok)/t.n*100}%"></b></span></span><span class="cnt">${t.ok}/${t.n}</span></a>`;
+}
+
+function secView(id){
+  const s=SEC[id],t=secStat(id),th=theory(id),ls=LESSON[id]||[],tv=TESTV[id];
+  const first=s.qs.findIndex(q=>!ST.r[id+'|'+q.n]);
+  const bad=s.qs.filter(q=>{const r=ST.r[id+'|'+q.n];return r&&!r.c}).length;
+  V.innerHTML=`<section class="card sec">
+    <a href="#home" class="mut">← Усі теми</a>
+    <h1>${esc(id)}. ${esc(nice(s.t))}</h1>
+    <div class="mut">${s.qs.length} питань · знаю ${t.ok} · помилок ${t.done-t.ok}</div>
+    <div class="bar"><i style="width:${t.ok/t.n*100}%"></i><b style="width:${(t.done-t.ok)/t.n*100}%"></b></div>
+    <div class="btns">
+      <button class="pri" data-start="${id}" data-at="${first<0?0:first}">▶ ${first<0?'Пройти ще раз':first?'Продовжити з '+(first+1):'Почати тест'}</button>
+      ${bad?`<button data-startbad="${id}">🔁 Тільки помилки · ${bad}</button>`:''}
+    </div>
+    <div class="links">
+      <a class="lk" href="${th.u}" target="_blank" rel="noopener"><em>📖</em><span>Спочатку теорія: ${esc(th.l)}<small>green-way.com.ua — відкриється в новій вкладці</small></span></a>
+      ${ls.map((v,k)=>`<button class="lk" data-vid="${v}"><em>▶️</em><span>Відео-урок${ls.length>1?' '+(k+1):''}<small>SVITLOFORUA</small></span></button>`).join('')}
+      ${tv?`<button class="lk" data-vid="${tv}"><em>🧩</em><span>Розбір офіційних тестів цієї теми<small>SVITLOFORUA · номери питань у відео можуть відрізнятися</small></span></button>`:''}
+      ${!ls.length&&!tv?`<a class="lk" href="https://www.youtube.com/@SVITLOFORUA-PDR/search?query=${encodeURIComponent('Розділ '+Math.floor(parseFloat(id)))}" target="_blank" rel="noopener"><em>🔎</em><span>Пошукати відео на каналі SVITLOFORUA<small>безкоштовного відео саме до цієї теми в плейлисті немає</small></span></a>`:''}
+    </div>
+    <h2 style="margin-left:0">Усі питання</h2>
+    <div class="grid">${s.qs.map((q,i)=>{const r=ST.r[id+'|'+q.n];return `<button class="${r?(r.c?'ok':'bad'):''}" data-start="${id}" data-at="${i}">${q.n}</button>`}).join('')}</div>
+  </section>`;
+}
+
+function startRun(o){if(!o.list||!o.list.length){toastFx('Тут поки нічого немає 🙂');return}RUN=Object.assign({pos:0,ans:{},streak:0,mode:'sec'},o);if(location.hash==='#q')route();else location.hash='#q';window.scrollTo(0,0)}
+function startSec(id,at){startRun({title:'Розділ '+id,list:SEC[id].qs.map((q,i)=>[id,i]),pos:at||0,back:'#sec/'+id})}
+
+function renderQ(){
+  const [id,i]=RUN.list[RUN.pos], q=SEC[id].qs[i], ans=RUN.ans[RUN.pos];
+  const ex=RUN.mode==='exam';
+  V.innerHTML=`<div class="qtop"><button class="ghost" data-act="quit" title="Вийти">✕</button><div class="qprog"><i style="width:${(RUN.pos+1)/RUN.list.length*100}%"></i></div><span class="mut">${RUN.pos+1}/${RUN.list.length}</span>${ex?'<span class="timer" id="timer"></span>':''}</div>
+  <div class="card qcard">
+    <div class="qmeta">${RUN.mode==='sec'?'Розділ '+esc(id)+' · питання '+q.n:esc(RUN.title)+' · розділ '+esc(id)+', питання '+q.n}${ex?` · помилок: ${RUN.wrong||0}/2`:''}</div>
+    ${q.im.length?`<div class="pics">${q.im.map((m,k)=>`<img data-pic="${k}" alt="Малюнок до питання">`).join('')}</div>`:''}
+    <p class="qt">${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o,k)=>{const n=k+1;let c='';if(ans){c=n===q.a?'ok':n===ans?'bad':'dim'}return `<button class="opt ${c}" data-opt="${n}" ${ans?'disabled':''}><span class="on">${n}</span><span>${esc(o)}</span></button>`}).join('')}</div>
+    ${ans?feedback(id,q,ans):''}
+  </div>
+  <div class="nav2"><button data-act="prev" ${RUN.pos?'':'disabled'}>←</button><button class="pri" data-act="next">${RUN.pos<RUN.list.length-1&&!RUN.stop?(ans?'Далі →':'Пропустити →'):'Результат'}</button></div>`;
+  V.querySelectorAll('img[data-pic]').forEach(async el=>{try{el.src=await pic(q.im[+el.dataset.pic])}catch(e){el.alt='Малюнок не завантажився'}});
+  const nx=RUN.list[RUN.pos+1]; if(nx) SEC[nx[0]].qs[nx[1]].im.forEach(m=>pic(m).catch(()=>{}));
+  if(ex) tick();
+}
+function feedback(id,q,ans){
+  const good=ans===q.a, th=theory(id), tv=TESTV[id];
+  return `<div class="fb ${good?'g':'r'}"><b>${good?esc(pick(PRAISE)):'Неправильно.'}</b> ${good?'':'Правильна відповідь — <b>'+q.a+'</b>.'}
+  <div class="why">Відповідь — з офіційної таблиці ГСЦ МВС. Чому так, читай тут: <a href="${th.u}" target="_blank" rel="noopener">${esc(th.l)} ↗</a>${tv?` · <a href="#" data-vid="${tv}">▶ відео-розбір тестів теми</a>`:''}</div></div>`;
+}
+function answer(n){
+  if(!RUN||RUN.done||RUN.ans[RUN.pos]) return;
+  const [id,i]=RUN.list[RUN.pos], q=SEC[id].qs[i]; if(n>q.o.length) return;
+  RUN.ans[RUN.pos]=n; const good=n===q.a, key=id+'|'+q.n;
+  const r=ST.r[key]||{c:0,t:0,k:0}; r.t++; if(good) r.k++; r.c=good?1:0; ST.r[key]=r;
+  ST.days[today()]=(ST.days[today()]||0)+1; save();
+  if(good){RUN.streak++; if(RUN.streak%10===0) confetti(26)} else {RUN.streak=0; RUN.wrong=(RUN.wrong||0)+1}
+  if(RUN.mode==='exam'&&RUN.wrong>2) RUN.stop=true;
+  renderQ(); header();
+  const fb=V.querySelector('.fb'); if(fb) fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(good&&RUN.streak%10===0) toastFx(RUN.streak+' правильних поспіль! 🔥');
+}
+function next(){
+  if(RUN.stop||RUN.pos>=RUN.list.length-1){RUN.done=true;finish();return}
+  RUN.pos++; renderQ(); window.scrollTo(0,0);
+}
+function finish(){
+  if(TICK){clearInterval(TICK);TICK=null}
+  if(RUN.mode==='exam'&&!RUN.saved){const ok=RUN.list.filter((x,p)=>RUN.ans[p]===SEC[x[0]].qs[x[1]].a).length;
+    RUN.saved=true; ST.exams.push({d:today(),ok,n:RUN.list.length,pass:ok>=18&&!RUN.timeout&&(RUN.wrong||0)<=2}); save()}
+  renderDone();
+}
+function renderDone(){
+  const L=RUN.list, ok=L.filter((x,p)=>RUN.ans[p]===SEC[x[0]].qs[x[1]].a).length, ans=Object.keys(RUN.ans).length, bad=ans-ok;
+  const ex=RUN.mode==='exam', pass=ex&&ok>=18&&!RUN.timeout&&(RUN.wrong||0)<=2;
+  if((ex&&pass)||(!ex&&ans&&bad===0)) confetti(60);
+  const wrongs=L.map((x,p)=>[x,p]).filter(([x,p])=>RUN.ans[p]&&RUN.ans[p]!==SEC[x[0]].qs[x[1]].a);
+  V.innerHTML=`<section class="card res">
+    <div style="font-size:40px">${ex?(pass?'🎉':'💪'):(bad?'💪':'🎉')}</div>
+    <div class="big">${ok} / ${ex?L.length:ans}</div>
+    <div>${ex?(pass?'<b>Іспит складено!</b> Так тримати — як у ГСЦ: максимум 2 помилки.':`<b>Цього разу не склала</b>${RUN.timeout?' — скінчився час':(RUN.wrong>2?' — більше 2 помилок':'')}. Ще кілька спроб — і все вийде!`):(bad?'Помилки збережено — повтори їх у «Помилки».':(ans?'Без жодної помилки! 💙💛':'Ти пропустила всі питання.'))}</div>
+    ${wrongs.length?`<h2>Помилки</h2><div class="grid" style="justify-content:center">${wrongs.map(([x,p])=>`<button class="bad" data-review="${p}">${x[0]}·${SEC[x[0]].qs[x[1]].n}</button>`).join('')}</div>`:''}
+    <div class="btns" style="justify-content:center">${ex?'<button class="pri" data-go="exam2">📝 Новий іспит</button>':''}${wrongs.length?'<button data-go="redo">🔁 Повторити помилки</button>':''}<button data-go="back">Готово</button></div>
+  </section>`;
+}
+function tick(){
+  if(TICK) clearInterval(TICK);
+  const upd=()=>{const el=document.getElementById('timer');const left=Math.max(0,RUN.end-Date.now());
+    if(el){const s=Math.ceil(left/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.classList.toggle('low',s<120)}
+    if(!left&&!RUN.done){RUN.timeout=true;RUN.done=true;finish()}};
+  upd(); TICK=setInterval(upd,1000);
+}
+
+function examIntro(){
+  const last=ST.exams.slice(-5).reverse();
+  V.innerHTML=`<section class="card sec"><h1>📝 Іспит як у сервісному центрі</h1>
+  <p>20 випадкових питань з тем твоєї категорії (${esc(ST.cat)}), 20 хвилин. Можна помилитися не більше 2 разів. Правильну відповідь бачиш одразу після кожного питання.</p>
+  <div class="btns"><button class="pri" data-go="exam2">Почати іспит</button></div>
+  ${last.length?`<h2 style="margin-left:0">Останні спроби</h2><div class="list">${last.map(e=>`<div class="mut">${e.d} — ${e.ok}/${e.n} ${e.pass?'✅ склала':'❌ не склала'}</div>`).join('')}</div>`:''}
+  </section>`;
+}
+function startExam(){
+  const pool=[];catSecs().forEach(id=>SEC[id].qs.forEach((q,i)=>pool.push([id,i])));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  startRun({mode:'exam',title:'Іспит',list:pool.slice(0,20),end:Date.now()+20*60e3,back:'#exam'});
+}
+function mistView(){
+  const all=mistakes(), by={};all.forEach(([id])=>by[id]=(by[id]||0)+1);
+  V.innerHTML=all.length?`<section class="card sec"><h1>🔁 Мої помилки · ${all.length}</h1>
+    <p class="mut">Питання, на які остання відповідь була неправильна. Відповіси правильно — і питання зникне звідси.</p>
+    <div class="btns"><button class="pri" data-go="mistall">Тренувати всі помилки</button></div>
+    <div class="list" style="margin-top:14px">${Object.entries(by).map(([id,n])=>`<button class="lk" data-startbad="${id}"><em class="num">${id}</em><span>${esc(nice(SEC[id].t))}<small>${n} ${n===1?'помилка':n<5?'помилки':'помилок'}</small></span></button>`).join('')}</div></section>`
+  :`<section class="card empty"><div style="font-size:34px">✨</div><b>Помилок немає</b><p class="mut">Коли помилишся в тесті, питання з’явиться тут для повторення.</p><a href="#home">До тем →</a></section>`;
+}
+function videoView(){
+  const ids=catSecs().filter(id=>LESSON[id]||TESTV[id]);
+  V.innerHTML=`<section class="card sec"><h1>▶️ Відео SVITLOFORUA</h1><p class="mut">Лише безкоштовні відео каналу (відео «тільки для спонсорів» не додано).</p>
+  <div class="vs" style="display:flex;flex-wrap:wrap;gap:6px">${GENV.map(([v,t])=>`<button data-vid="${v}">${esc(t)}</button>`).join('')}</div></section>
+  <div class="vlist" style="margin-top:10px">${ids.map(id=>`<div class="card vrow"><b>${esc(id)}.</b> ${esc(nice(SEC[id].t))}<div class="vs">${(LESSON[id]||[]).map((v,k)=>`<button data-vid="${v}">▶ Урок${(LESSON[id]||[]).length>1?' '+(k+1):''}</button>`).join('')}${TESTV[id]?`<button data-vid="${TESTV[id]}">🧩 Розбір тестів</button>`:''}</div></div>`).join('')}</div>
+  <p class="mut" style="text-align:center;margin-top:14px"><a href="https://www.youtube.com/@SVITLOFORUA-PDR" target="_blank" rel="noopener">Увесь канал SVITLOFORUA ↗</a></p>`;
+}
+function aboutView(){
+  V.innerHTML=`<section class="card sec"><h1>Звідки матеріали</h1>
+  <p><b>Питання, варіанти відповідей і малюнки</b> — з офіційного переліку екзаменаційних питань ГСЦ МВС (PDF, який ти завантажила). Нічого не додано й не змінено.</p>
+  <p><b>Правильні відповіді</b> — з офіційної таблиці «Номери відповідей до наказу» (наказ ГСЦ МВС від 29.10.2025 № 225). Усі 2332 відповіді звірені з кількістю питань у кожному розділі.</p>
+  <p><b>Пояснення «чому»</b> — щоб нічого не вигадувати, сайт дає посилання на відповідний розділ теорії на <a href="https://green-way.com.ua/uk/dovidniki/pdr" target="_blank" rel="noopener">green-way.com.ua</a> (безкоштовно на їхньому сайті) і на відео-розбори каналу <a href="https://www.youtube.com/@SVITLOFORUA-PDR" target="_blank" rel="noopener">SVITLOFORUA</a>.</p>
+  <p class="mut">Прогрес зберігається тільки в цьому браузері (localStorage). Сайт нічого нікуди не надсилає.</p>
+  <div class="btns"><button data-go="reset">Скинути мій прогрес</button></div></section>`;
+}
+
+function openVid(v){
+  M.innerHTML=`<div class="mbg"><div class="mbox"><div class="vw"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?rel=0&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Відео"></iframe></div><div class="mrow"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(v)}" target="_blank" rel="noopener">Відкрити на YouTube ↗</a><button data-act="close">Закрити</button></div></div></div>`;
+  M.classList.add('on');
+}
+function openImg(src){M.innerHTML=`<div class="mbg"><div class="mbox"><img src="${src}" alt=""><div class="mrow"><span></span><button data-act="close">Закрити</button></div></div></div>`;M.classList.add('on')}
+function closeM(){M.classList.remove('on');M.innerHTML=''}
+function confetti(n){
+  const sy=['💙','💛','🚗','🚦','⭐'];
+  for(let i=0;i<n;i++){const e=document.createElement('div');e.className='cf';
+    e.textContent=Math.random()<.55?'':pick(sy);
+    if(!e.textContent){e.style.width='8px';e.style.height='12px';e.style.borderRadius='2px';e.style.background=Math.random()<.5?'#2f7de1':'#ffd23f'}
+    e.style.left=Math.random()*100+'vw';e.style.animationDuration=(1.6+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.3+'s';
+    document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}
+}
+function toastFx(t){const e=document.createElement('div');e.textContent=t;e.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17323a;color:#fff;padding:10px 16px;border-radius:20px;z-index:40;font-size:15px;animation:pop .25s';document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-opt],[data-act],[data-go],[data-start],[data-startbad],[data-vid],[data-review],img[data-pic]');
+  if(e.target.classList&&e.target.classList.contains('mbg')){closeM();return}
+  if(!t) return;
+  if(t.dataset.vid){e.preventDefault();openVid(t.dataset.vid);return}
+  if(t.matches('img[data-pic]')){if(t.src)openImg(t.src);return}
+  if(t.dataset.opt){answer(+t.dataset.opt);return}
+  if(t.dataset.start){startSec(t.dataset.start,+t.dataset.at||0);return}
+  if(t.dataset.startbad){const id=t.dataset.startbad;startRun({title:'Помилки · розділ '+id,list:mistakes().filter(x=>x[0]===id),back:'#mist',mode:'mist'});return}
+  if(t.dataset.review){RUN.done=false;RUN.stop=false;RUN.mode=RUN.mode==='exam'?'review':RUN.mode;RUN.pos=+t.dataset.review;renderQ();return}
+  const a=t.dataset.act, g=t.dataset.go;
+  if(a==='close') closeM();
+  if(a==='next') next();
+  if(a==='prev'&&RUN&&RUN.pos){RUN.pos--;renderQ();window.scrollTo(0,0)}
+  if(a==='quit'){if(RUN&&RUN.mode==='exam'&&!RUN.done&&!confirm('Завершити іспит зараз?'))return;const b=RUN&&RUN.back||'#home';RUN=null;location.hash=b}
+  if(g==='cont'){const ids=catSecs();for(const id of ids){const i=SEC[id].qs.findIndex(q=>!ST.r[id+'|'+q.n]);if(i>=0){startSec(id,i);return}}
+    const m=mistakes();if(m.length)startRun({title:'Помилки',list:m,back:'#mist',mode:'mist'});else startSec(ids[0],0)}
+  if(g==='exam') location.hash='#exam';
+  if(g==='exam2') startExam();
+  if(g==='mist') location.hash='#mist';
+  if(g==='mistall') startRun({title:'Помилки',list:mistakes(),back:'#mist',mode:'mist'});
+  if(g==='redo'){const L=RUN.list.filter((x,p)=>RUN.ans[p]&&RUN.ans[p]!==SEC[x[0]].qs[x[1]].a);startRun({title:'Повтор помилок',list:L,back:RUN.back,mode:'mist'})}
+  if(g==='back'){const b=RUN&&RUN.back||'#home';RUN=null;location.hash=b}
+  if(g==='reset'&&confirm('Стерти весь прогрес на цьому пристрої?')){ST={cat:ST.cat,r:{},days:{},exams:[]};save();location.hash='#home';route()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&M.classList.contains('on')){closeM();return}
+  if(location.hash!=='#q'||!RUN||RUN.done||M.classList.contains('on')) return;
+  if(/^[1-5]$/.test(e.key)) answer(+e.key);
+  else if(e.key==='Enter'||e.key==='ArrowRight') next();
+  else if(e.key==='ArrowLeft'&&RUN.pos){RUN.pos--;renderQ()}
+});
+document.getElementById('cat').addEventListener('change',e=>{ST.cat=e.target.value;save();route()});
+function PDRDATA(d){DATA=d;d.forEach(s=>{SEC[s.id]=s;ORDER.push(s.id)});window.addEventListener('hashchange',route);route()}
+</script>
+<script src="q.js"></script>
+</body>
+</html>
